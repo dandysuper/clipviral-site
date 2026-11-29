@@ -1038,6 +1038,206 @@ section {
   .pn.v3 { display: block; grid-area: 4 / 1; }
 }
 
+/* ---------- 8b. PRICING & PAYMENT --------------------------------------- */
+
+.pay {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 5vh, 52px);
+  padding: clamp(90px, 14vh, 160px) clamp(16px, 4vw, 48px);
+}
+
+.pay-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#0000, #000 26% 84%, #0000);
+  mask-image: linear-gradient(#0000, #000 26% 84%, #0000);
+}
+
+.pay-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.pay-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(1100px, 100%);
+}
+
+.pay-sw {
+  --i: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgb(var(--tint) / .14);
+}
+
+.pay-th {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  border-radius: 99px;
+  background: var(--pill);
+  box-shadow: inset 0 0 0 1px rgb(var(--tint) / .1);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform .5s var(--ease-thumb);
+  pointer-events: none;
+}
+
+.pay-sw button {
+  position: relative;
+  z-index: 1;
+  min-width: 118px;
+  height: 42px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--muted);
+  font: 600 15px var(--sans);
+  cursor: pointer;
+  transition: color .3s;
+}
+
+.pay-sw button.on,
+.pay-sw button:hover { color: var(--ink); }
+
+.pay-note {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 26px 24px;
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  transition: transform .3s var(--ease-rise), box-shadow .3s;
+}
+
+.plan.pop {
+  background: var(--pill);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lamp) 55%, transparent);
+}
+
+.plan-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plan-h h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.plan-badge {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+.plan.pop .plan-badge {
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  box-shadow: none;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--ink);
+  font-size: clamp(34px, 3.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.plan-price .plan-cur {
+  font-size: .55em;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.plan-price .plan-per {
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.plan-perks {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.plan .moka-btn {
+  width: 100% !important;
+  justify-content: center;
+}
+
+.pay-foot {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .pay-grid { grid-template-columns: 1fr; }
+
+  .plan {
+    border-radius: 26px;
+    padding: 22px;
+  }
+}
+
 /* ---------- 9. DOWNLOAD ------------------------------------------------- */
 
 .dl {
@@ -1320,7 +1520,8 @@ html.fw .nav { opacity: 0; }
 
   .hero-code-arrow,
   .ico,
-  .dl-th {
+  .dl-th,
+  .pay-th {
     transition: none !important;
   }
 }

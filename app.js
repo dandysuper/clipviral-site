@@ -9,7 +9,7 @@ import { initHeroRays } from "./rays.js";
 
 const APK_URL = "https://github.com/dandysuper/clipviral-site/releases/latest/download/ClipViral.apk";
 const PRO_BOT_URL = "https://t.me/viralclibot";
-const APK_SHA256 = "c75f0d7bd4bf74ccb1ccae78e5fd8dc4b54e2d8c7fa60c6d91d07dee0fa6bb4b";
+const APK_SHA256 = "0d972cb4cecab9648b00a75fef173d52055181a94a026f6df0bf8502ecadbd62";
 
 const docEl = document.documentElement;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,6 +24,7 @@ const COPY = {
     langLabel: "Language",
     navFeatures: "Features",
     navEngine: "Engine",
+    navPricing: "Pricing",
     lead: "Long videos into vertical clips, right on Android.",
     heroBtn: "Download",
     heroCodeBtn: "Check releases",
@@ -36,13 +37,13 @@ const COPY = {
     howTitle: "How to install",
     pricingTitle: "ClipViral Pro",
     pricingText:
-      "Connect via @viralclibot and unlock full access with @CryptoBot (USDT, TON, USDC): unlimited AI clips, 720p, Karaoke/Neon, and Live Capture. $1.69 weekly, $4.29 monthly, $12.99 lifetime.",
+      "Sign in with Google inside the app for a free daily batch, or unlock everything with @CryptoBot (USDT, TON, USDC) or a card: unlimited AI clips, 720p, Karaoke/Neon, Live Capture. $1.69 weekly, $4.29 monthly, $12.99 lifetime.",
     modelsTitle: "Presets and models",
     modelsText:
       "Six built-in vision models work without keys. Plug in Gemini 2.5 Flash or any OpenAI endpoint, or switch render presets in one tap.",
     codeNote: "// Preset: Hormozi Reel · Media3 GPU",
     dlTitle: "Android 8.0+",
-    dlOpt0: "APK v5.0.1",
+    dlOpt0: "APK v5.0.3",
     dlOpt1: "Pro Bot",
     dlCta0: "Download ClipViral.apk",
     dlCta1: "Open @viralclibot",
@@ -56,7 +57,7 @@ const COPY = {
       { icon: "instant", title: "Instant Cut", body: "Zero re-encode audio pass when speed stays 1.0x." },
       { icon: "sponsor", title: "SponsorBlock skip", body: "Drops sponsor reads before scoring moments." },
       { icon: "score", title: "Viral score", body: "Breaks each clip into hook, retention, shareability." },
-      { icon: "vision", title: "Built-in vision AI", body: "DeepSeek 4.1, GLM 5.3, Muse Spark, Top-Tools ready." },
+      { icon: "vision", title: "Built-in vision AI", body: "DeepSeek 4.1, Kimi K3.1 Pro, Qwen 4 Max, Claude-ready." },
       { icon: "apikey", title: "Own API keys", body: "Connect Gemini 2.5 Flash or any OpenAI endpoint." },
       { icon: "fallback", title: "Auto fallback", body: "Switches AI providers quietly if one hits limits." },
       { icon: "presets", title: "Six creator presets", body: "Hormozi Reel, Anti-Copyright Max, Clean Original." },
@@ -77,9 +78,46 @@ const COPY = {
       { icon: "abPro", title: "Telegram Pro unlock", body: "Links via @viralclibot with instant USDT, TON, or USDC checkout." },
     ],
     steps: [
-      { title: "Download ClipViral.apk", body: "3.9 MB signed release build for Android 8.0 and newer." },
+      { title: "Download ClipViral.apk", body: "4.4 MB signed release build for Android 8.0 and newer." },
       { title: "Allow unknown apps", body: "Tap the file once and confirm install in Android settings." },
       { title: "Paste any link", body: "Pick a YouTube URL, live stream, or local video and export." },
+    ],
+    payTitle: "Pricing & payment",
+    payLead: "Card or crypto. Pro unlocks inside the app in seconds.",
+    payCard: "Card",
+    payCrypto: "Crypto",
+    payNoteCard: "Visa, Mastercard, Apple Pay and Google Pay through Whop.",
+    payNoteCrypto: "USDT, TON or USDC through @CryptoBot, credited in seconds.",
+    payPay: "Pay",
+    payByCard: "by card",
+    payInCrypto: "in USDT",
+    payFoot: "Opens @viralclibot · instant activation in ClipViral · cancel anytime · prices in USD",
+    plans: [
+      {
+        id: "weekly",
+        name: "Pro Weekly",
+        price: "1.69",
+        per: "/week",
+        badge: "7 days",
+        perks: "Full app access, unlimited AI clips, HD 720p, karaoke captions.",
+      },
+      {
+        id: "monthly",
+        name: "Pro Monthly",
+        price: "4.29",
+        per: "/month",
+        badge: "Most popular",
+        pop: true,
+        perks: "Everything in Weekly, priority AI models, Batch Render All.",
+      },
+      {
+        id: "lifetime",
+        name: "Pro Lifetime",
+        price: "12.99",
+        per: "once",
+        badge: "Best value",
+        perks: "One payment, lifetime Pro, PRO ULTRA tag in the group.",
+      },
     ],
   },
   ru: {
@@ -88,6 +126,7 @@ const COPY = {
     langLabel: "Язык",
     navFeatures: "Фичи",
     navEngine: "Движок",
+    navPricing: "Тарифы",
     lead: "Длинные видео в вертикальные клипы прямо на Android.",
     heroBtn: "Скачать",
     heroCodeBtn: "Смотреть релизы",
@@ -100,13 +139,13 @@ const COPY = {
     howTitle: "Как поставить",
     pricingTitle: "ClipViral Pro",
     pricingText:
-      "Подключи @viralclibot и открой полный доступ через @CryptoBot (USDT, TON, USDC): безлимитные AI-клипы, 720p, Караоке/Неон и захват стримов. $1.69 в неделю, $4.29 в месяц, $12.99 навсегда.",
+      "Войди через Google в приложении — бесплатная порция в день. Или открой всё через @CryptoBot (USDT, TON, USDC) либо картой: безлимитные AI-клипы, 720p, Караоке/Неон и захват стримов. $1.69 в неделю, $4.29 в месяц, $12.99 навсегда.",
     modelsTitle: "Пресеты и модели",
     modelsText:
       "Шесть встроенных vision-моделей работают без ключей. Подключай Gemini 2.5 Flash или любой OpenAI-эндпоинт и меняй пресеты рендера в одно касание.",
     codeNote: "// Пресет: Hormozi Reel · Media3 GPU",
     dlTitle: "Android 8.0+",
-    dlOpt0: "APK v5.0.1",
+    dlOpt0: "APK v5.0.3",
     dlOpt1: "Pro-бот",
     dlCta0: "Скачать ClipViral.apk",
     dlCta1: "Открыть @viralclibot",
@@ -120,7 +159,7 @@ const COPY = {
       { icon: "instant", title: "Мгновенная резка", body: "Без перекодировки звука на обычной скорости." },
       { icon: "sponsor", title: "Пропуск рекламы", body: "SponsorBlock убирает интеграции до анализа." },
       { icon: "score", title: "Оценка виральности", body: "Раскладывает клип на хук, удержание и репосты." },
-      { icon: "vision", title: "Встроенный AI", body: "DeepSeek 4.1, GLM 5.3, Muse Spark и Top-Tools." },
+      { icon: "vision", title: "Встроенный AI", body: "DeepSeek 4.1, Kimi K3.1 Pro, Qwen 4 Max и Claude." },
       { icon: "apikey", title: "Свои API-ключи", body: "Gemini 2.5 Flash или любой OpenAI-совместимый URL." },
       { icon: "fallback", title: "Авто-фолбэк", body: "Переключает провайдера сам при лимите запросов." },
       { icon: "presets", title: "Шесть пресетов", body: "Hormozi Reel, Anti-Copyright Max и чистый оригинал." },
@@ -141,9 +180,46 @@ const COPY = {
       { icon: "abPro", title: "Pro через Telegram", body: "Привязка через @viralclibot с оплатой в USDT, TON или USDC." },
     ],
     steps: [
-      { title: "Скачай ClipViral.apk", body: "Подписанная релизная сборка 3.9 MB для Android 8.0 и выше." },
+      { title: "Скачай ClipViral.apk", body: "Подписанная релизная сборка 4.4 MB для Android 8.0 и выше." },
       { title: "Разреши установку", body: "Открой файл один раз и подтверди установку в настройках Android." },
       { title: "Вставь любую ссылку", body: "Выбери ролик YouTube, стрим или видео с телефона и экспортируй." },
+    ],
+    payTitle: "Тарифы и оплата",
+    payLead: "Карта или крипта. Pro включается в приложении за секунды.",
+    payCard: "Карта",
+    payCrypto: "Крипта",
+    payNoteCard: "Visa, Mastercard, Apple Pay и Google Pay через Whop.",
+    payNoteCrypto: "USDT, TON или USDC через @CryptoBot — зачисление за секунды.",
+    payPay: "Оплатить",
+    payByCard: "картой",
+    payInCrypto: "в USDT",
+    payFoot: "Откроется @viralclibot · мгновенная активация в ClipViral · отмена в любой момент · цены в USD",
+    plans: [
+      {
+        id: "weekly",
+        name: "Pro Weekly",
+        price: "1.69",
+        per: "/неделя",
+        badge: "7 дней",
+        perks: "Полный доступ, безлимитные AI-клипы, HD 720p, караоке-титры.",
+      },
+      {
+        id: "monthly",
+        name: "Pro Monthly",
+        price: "4.29",
+        per: "/месяц",
+        badge: "Популярный",
+        pop: true,
+        perks: "Всё из Weekly, приоритетные AI-модели, Batch Render All.",
+      },
+      {
+        id: "lifetime",
+        name: "Pro Lifetime",
+        price: "12.99",
+        per: "разово",
+        badge: "Выгода",
+        perks: "Один платёж, Pro навсегда, тег PRO ULTRA в группе.",
+      },
     ],
   },
 };
@@ -341,6 +417,74 @@ function syncDownloadBar() {
   }
 }
 
+// --------------------------------------------------------------------------
+// 5b. Pricing & Payment (plan cards + card/crypto method routing to @viralclibot)
+// --------------------------------------------------------------------------
+const payGrid = document.getElementById("payGrid");
+const paySwitch = document.getElementById("paySwitch");
+const payNote = document.getElementById("payNote");
+const payButtons = Array.from(document.querySelectorAll("[data-pay-opt]"));
+let currentPayOpt = "CARD";
+
+const PAY_ICONS = {
+  CARD:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10.5h19"/></svg>',
+  CRYPTO:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5.5 13.5H11l-1 8 7.5-11H12z"/></svg>',
+};
+
+function payDeepLink(planId) {
+  const method = currentPayOpt === "CARD" ? "card" : "crypto";
+  return `${PRO_BOT_URL}?start=pay_${planId}_${method}`;
+}
+
+function renderPayGrid(lang) {
+  if (!payGrid) return;
+  const dict = COPY[lang] || COPY[currentLang];
+  const cta = (plan) =>
+    currentPayOpt === "CARD"
+      ? `${dict.payPay} $${plan.price} ${dict.payByCard}`
+      : `${dict.payPay} $${plan.price} ${dict.payInCrypto}`;
+  payGrid.innerHTML = dict.plans
+    .map(
+      (plan) => `
+      <article class="plan${plan.pop ? " pop" : ""}">
+        <header class="plan-h">
+          <h3>${plan.name}</h3>
+          <span class="plan-badge">${plan.badge}</span>
+        </header>
+        <div class="plan-price"><span class="plan-cur">$</span>${plan.price}<span class="plan-per">${plan.per}</span></div>
+        <p class="plan-perks">${plan.perks}</p>
+        <a class="moka-btn" href="${payDeepLink(plan.id)}" target="_blank" rel="noopener noreferrer">${PAY_ICONS[currentPayOpt]}<span>${cta(plan)}</span></a>
+      </article>`
+    )
+    .join("");
+}
+
+function syncPayMethod(lang) {
+  const dict = COPY[lang] || COPY[currentLang];
+  if (paySwitch) paySwitch.style.setProperty("--i", currentPayOpt === "CARD" ? "0" : "1");
+  payButtons.forEach((btn) => {
+    const active = btn.getAttribute("data-pay-opt") === currentPayOpt;
+    btn.classList.toggle("on", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  if (payNote) {
+    payNote.textContent = currentPayOpt === "CARD" ? dict.payNoteCard : dict.payNoteCrypto;
+  }
+  renderPayGrid(lang);
+}
+
+payButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const opt = btn.getAttribute("data-pay-opt");
+    if (opt !== "CARD" && opt !== "CRYPTO") return;
+    if (opt === currentPayOpt) return;
+    currentPayOpt = opt;
+    syncPayMethod(currentLang);
+  });
+});
+
 function syncBentoMoreLabel() {
   if (!bentoMoreBtn) return;
   const dict = COPY[currentLang];
@@ -375,6 +519,7 @@ function applyLanguage(lang, persist = true) {
   renderEngineGrid(currentLang);
   syncBentoMoreLabel();
   syncDownloadBar();
+  syncPayMethod(currentLang);
 
   if (persist) {
     try {
