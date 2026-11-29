@@ -9,7 +9,7 @@ import { initHeroRays } from "./rays.js";
 
 const APK_URL = "https://github.com/dandysuper/clipviral-site/releases/latest/download/ClipViral.apk";
 const PRO_BOT_URL = "https://t.me/viralclibot";
-const APK_SHA256 = "0d972cb4cecab9648b00a75fef173d52055181a94a026f6df0bf8502ecadbd62";
+const APK_SHA256 = "60fceca788548f0549abaac12f45ab1dfc7c62ecaa3479753c15b574fca5615d";
 
 const docEl = document.documentElement;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +43,7 @@ const COPY = {
       "Six built-in vision models work without keys. Plug in Gemini 2.5 Flash or any OpenAI endpoint, or switch render presets in one tap.",
     codeNote: "// Preset: Hormozi Reel · Media3 GPU",
     dlTitle: "Android 8.0+",
-    dlOpt0: "APK v5.0.3",
+    dlOpt0: "APK v5.0.4",
     dlOpt1: "Pro Bot",
     dlCta0: "Download ClipViral.apk",
     dlCta1: "Open @viralclibot",
@@ -52,7 +52,7 @@ const COPY = {
     features: [
       { icon: "heatmap", title: "YouTube heatmaps", body: "Finds Most Replayed spikes automatically." },
       { icon: "gpu", title: "On-device GPU", body: "Media3 hardware rendering with no cloud queue." },
-      { icon: "karaoke", title: "Karaoke captions", body: "Word-by-word yellow pop synced to speech." },
+      { icon: "karaoke", title: "Karaoke captions", body: "Word-by-word pop synced to speech, in English, Russian, Hindi, Tamil and more." },
       { icon: "live", title: "Live capture", body: "Clip YouTube Live and .m3u8 streams in real time." },
       { icon: "instant", title: "Instant Cut", body: "Zero re-encode audio pass when speed stays 1.0x." },
       { icon: "sponsor", title: "SponsorBlock skip", body: "Drops sponsor reads before scoring moments." },
@@ -145,7 +145,7 @@ const COPY = {
       "Шесть встроенных vision-моделей работают без ключей. Подключай Gemini 2.5 Flash или любой OpenAI-эндпоинт и меняй пресеты рендера в одно касание.",
     codeNote: "// Пресет: Hormozi Reel · Media3 GPU",
     dlTitle: "Android 8.0+",
-    dlOpt0: "APK v5.0.3",
+    dlOpt0: "APK v5.0.4",
     dlOpt1: "Pro-бот",
     dlCta0: "Скачать ClipViral.apk",
     dlCta1: "Открыть @viralclibot",
@@ -154,7 +154,7 @@ const COPY = {
     features: [
       { icon: "heatmap", title: "Карта повторов", body: "Сама находит пики просмотров на YouTube." },
       { icon: "gpu", title: "Рендер на GPU", body: "Аппаратный рендер Media3 без облачных очередей." },
-      { icon: "karaoke", title: "Караоке-субтитры", body: "Пословная жёлтая подсветка в такт речи." },
+      { icon: "karaoke", title: "Караоке-субтитры", body: "Пословная жёлтая подсветка в такт речи: английский, русский, хинди, тамильский и другие." },
       { icon: "live", title: "Захват стримов", body: "Нарезка YouTube Live и .m3u8 прямо в эфире." },
       { icon: "instant", title: "Мгновенная резка", body: "Без перекодировки звука на обычной скорости." },
       { icon: "sponsor", title: "Пропуск рекламы", body: "SponsorBlock убирает интеграции до анализа." },
