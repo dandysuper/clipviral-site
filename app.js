@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ClipViral 5.0 (exprjguide rulebook, amber lamp accent)
+   Clicked 5.1 (rulebook edition, signal-blue accent)
    Bilingual EN/RU, Theme Sync, html.fw Guard, Staged Goo Nav, 20-Card Bento,
    12-Col Engine Goo Grid, WebGL Rays, and Three.js r186 3D tape-mark icon
    ========================================================================== */
@@ -7,9 +7,9 @@
 import { ICONS } from "./icons.js";
 import { initHeroRays } from "./rays.js";
 
-const APK_URL = "https://github.com/dandysuper/clipviral-site/releases/latest/download/ClipViral.apk";
+const APK_URL = "https://github.com/dandysuper/clicked-android/releases/download/v5.1.0/clicked-android-5.1.0.apk";
 const PRO_BOT_URL = "https://t.me/viralclibot";
-const APK_SHA256 = "60fceca788548f0549abaac12f45ab1dfc7c62ecaa3479753c15b574fca5615d";
+const APK_SHA256 = "8e467e5525ee619528e535a1056ee786e1a88f965ae1e4e5ab3942418697d802";
 
 const docEl = document.documentElement;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,31 +25,34 @@ const COPY = {
     navFeatures: "Features",
     navEngine: "Engine",
     navPricing: "Pricing",
-    lead: "Long videos into vertical clips, right on Android.",
+    lead: "Clip studio + AI code workspace, right on Android.",
     heroBtn: "Download",
     heroCodeBtn: "Check releases",
     featTitle: "What's inside",
     showAll: "Show all 20",
     collapse: "Collapse",
     engineTitle: "Engine & Pro",
-    engineLead: "Built to cut, caption, and post straight from your phone.",
+    engineLead: "Built to cut, caption, code, and post straight from your phone.",
     abTitle: "What the engine handles",
     howTitle: "How to install",
-    pricingTitle: "ClipViral Pro",
+    pricingTitle: "Clicked Pro",
     pricingText:
-      "Sign in with Google inside the app for a free daily batch, or unlock everything with @CryptoBot (USDT, TON, USDC) or a card: unlimited AI clips, 720p, Karaoke/Neon, Live Capture. $1.69 weekly, $4.29 monthly, $12.99 lifetime.",
-    modelsTitle: "Presets and models",
+      "Sign in with Google for free daily clips, agent runs and chat messages, or unlock everything with a card or @CryptoBot (USDT, TON, USDC): unlimited AI clips, Clicked AI cloud models, background agents, 720p. $1.69 weekly, $4.29 monthly, $12.99 lifetime.",
+    modelsTitle: "Scripts and models",
     modelsText:
-      "Six built-in vision models work without keys. Plug in Gemini 2.5 Flash or any OpenAI endpoint, or switch render presets in one tap.",
-    codeNote: "// Preset: Hormozi Reel · Media3 GPU",
+      "Clicked AI cloud models work with no keys. Script your edits in the built-in JavaScript VM, or bring Gemini and any OpenAI-compatible endpoint.",
+    codeNote: "// Clicked VM · sandboxed JavaScript",
     dlTitle: "Android 8.0+",
-    dlOpt0: "APK v5.0.4",
+    dlOpt0: "APK v5.1.0",
     dlOpt1: "Pro Bot",
-    dlCta0: "Download ClipViral.apk",
+    dlCta0: "Download clicked-android-5.1.0.apk",
     dlCta1: "Open @viralclibot",
     copySha: "Copy SHA-256",
     copiedSha: "Copied",
     features: [
+      { icon: "codeagent", title: "Agentic AI coder", body: "Plans, edits and tests your project, even with the app closed." },
+      { icon: "aichat", title: "AI chat agent", body: "A dedicated chat tab that answers, writes and runs code for you." },
+      { icon: "vm", title: "JavaScript VM", body: "Run scripts on the phone in a locked-down sandbox." },
       { icon: "heatmap", title: "YouTube heatmaps", body: "Finds Most Replayed spikes automatically." },
       { icon: "gpu", title: "On-device GPU", body: "Media3 hardware rendering with no cloud queue." },
       { icon: "karaoke", title: "Karaoke captions", body: "Word-by-word pop synced to speech, in English, Russian, Hindi, Tamil and more." },
@@ -57,30 +60,27 @@ const COPY = {
       { icon: "instant", title: "Instant Cut", body: "Zero re-encode audio pass when speed stays 1.0x." },
       { icon: "sponsor", title: "SponsorBlock skip", body: "Drops sponsor reads before scoring moments." },
       { icon: "score", title: "Viral score", body: "Breaks each clip into hook, retention, shareability." },
-      { icon: "vision", title: "Built-in vision AI", body: "DeepSeek 4.1, Kimi K3.1 Pro, Qwen 4 Max, Claude-ready." },
-      { icon: "apikey", title: "Own API keys", body: "Connect Gemini 2.5 Flash or any OpenAI endpoint." },
+      { icon: "vision", title: "Clicked AI cloud", body: "Hosted vision and code models, no keys required." },
+      { icon: "apikey", title: "Own API keys", body: "Connect Gemini or any OpenAI-compatible endpoint." },
       { icon: "fallback", title: "Auto fallback", body: "Switches AI providers quietly if one hits limits." },
-      { icon: "presets", title: "Six creator presets", body: "Hormozi Reel, Anti-Copyright Max, Clean Original." },
+      { icon: "presets", title: "Creator presets", body: "Hormozi Reel, Anti-Copyright Max, Clean Original." },
       { icon: "styles", title: "Four caption styles", body: "Karaoke Pop, Dark Pill, Bold Outline, Neon Glow." },
       { icon: "grading", title: "Color grading", body: "Vibrant Pop, Cinema Warm, Crisp Cool, Punchy HDR." },
       { icon: "aspect", title: "Four aspect ratios", body: "9:16 Fill, 9:16 Fit, 1:1 Square, and Original." },
       { icon: "hd720", title: "Up to 720p HD", body: "Express 360p, Fast 480p, Balanced 540p, HD 720p." },
       { icon: "studio", title: "Viral Studio", body: "Hooks, captions, and hashtags across six tones." },
-      { icon: "share", title: "Share sheet ingest", body: "Send links or files straight from YouTube or Gallery." },
       { icon: "posting", title: "Direct posting", body: "Opens right into TikTok, Reels, Shorts, X, Threads." },
-      { icon: "anticopyright", title: "Anti-copyright tools", body: "Mirror, zoom, speed, pitch, border, watermark." },
-      { icon: "srt", title: "SRT and manual trim", body: "Attach .srt files or cut custom time ranges." },
     ],
     abilities: [
+      { icon: "abCode", title: "Background agent", body: "Agent tasks keep running in the cloud and notify you when they finish." },
       { icon: "abPeaks", title: "Peak detection", body: "Combines YouTube replay heatmaps, SponsorBlock skips, and vision frames." },
       { icon: "abGpu", title: "Hardware rendering", body: "Media3 Transformer runs locally on Android GPU at 24 to 30 fps." },
-      { icon: "abCopy", title: "Social copywriting", body: "Writes hooks and captions tailored to each platform's character limit." },
-      { icon: "abPro", title: "Telegram Pro unlock", body: "Links via @viralclibot with instant USDT, TON, or USDC checkout." },
+      { icon: "abPro", title: "Instant Pro unlock", body: "Pay by card or crypto and Pro switches on inside the app in seconds." },
     ],
     steps: [
-      { title: "Download ClipViral.apk", body: "4.4 MB signed release build for Android 8.0 and newer." },
+      { title: "Download the APK", body: "4.9 MB release build for Android 8.0 and newer." },
       { title: "Allow unknown apps", body: "Tap the file once and confirm install in Android settings." },
-      { title: "Paste any link", body: "Pick a YouTube URL, live stream, or local video and export." },
+      { title: "Paste a link or open Code", body: "Clip a YouTube video, or hand a coding task to the agent." },
     ],
     payTitle: "Pricing & payment",
     payLead: "Card or crypto. Pro unlocks inside the app in seconds.",
@@ -91,7 +91,7 @@ const COPY = {
     payPay: "Pay",
     payByCard: "by card",
     payInCrypto: "in USDT",
-    payFoot: "Opens @viralclibot · instant activation in ClipViral · cancel anytime · prices in USD",
+    payFoot: "Opens @viralclibot · instant activation in Clicked · cancel anytime · prices in USD",
     plans: [
       {
         id: "weekly",
@@ -99,7 +99,7 @@ const COPY = {
         price: "1.69",
         per: "/week",
         badge: "7 days",
-        perks: "Full app access, unlimited AI clips, HD 720p, karaoke captions.",
+        perks: "Unlimited AI clips, Clicked AI cloud models, HD 720p, karaoke captions.",
       },
       {
         id: "monthly",
@@ -108,7 +108,7 @@ const COPY = {
         per: "/month",
         badge: "Most popular",
         pop: true,
-        perks: "Everything in Weekly, priority AI models, Batch Render All.",
+        perks: "Everything in Weekly, background agents, priority models, Batch Render All.",
       },
       {
         id: "lifetime",
@@ -127,62 +127,62 @@ const COPY = {
     navFeatures: "Фичи",
     navEngine: "Движок",
     navPricing: "Тарифы",
-    lead: "Длинные видео в вертикальные клипы прямо на Android.",
+    lead: "Клип-студия и AI-редактор кода прямо на Android.",
     heroBtn: "Скачать",
     heroCodeBtn: "Смотреть релизы",
     featTitle: "Что внутри",
     showAll: "Показать все 20",
     collapse: "Свернуть",
     engineTitle: "Движок и Pro",
-    engineLead: "Режет, титрует и публикует прямо с телефона.",
+    engineLead: "Режет, титрует, пишет код и публикует прямо с телефона.",
     abTitle: "Что берёт на себя движок",
     howTitle: "Как поставить",
-    pricingTitle: "ClipViral Pro",
+    pricingTitle: "Clicked Pro",
     pricingText:
-      "Войди через Google в приложении — бесплатная порция в день. Или открой всё через @CryptoBot (USDT, TON, USDC) либо картой: безлимитные AI-клипы, 720p, Караоке/Неон и захват стримов. $1.69 в неделю, $4.29 в месяц, $12.99 навсегда.",
-    modelsTitle: "Пресеты и модели",
+      "Войди через Google — бесплатные клипы, запуски агента и сообщения в чате каждый день. Или открой всё картой либо через @CryptoBot (USDT, TON, USDC): безлимитные AI-клипы, облачные модели Clicked AI, фоновые агенты, 720p. $1.69 в неделю, $4.29 в месяц, $12.99 навсегда.",
+    modelsTitle: "Скрипты и модели",
     modelsText:
-      "Шесть встроенных vision-моделей работают без ключей. Подключай Gemini 2.5 Flash или любой OpenAI-эндпоинт и меняй пресеты рендера в одно касание.",
-    codeNote: "// Пресет: Hormozi Reel · Media3 GPU",
+      "Облачные модели Clicked AI работают без ключей. Автоматизируй монтаж во встроенной JavaScript-VM или подключи Gemini и любой OpenAI-совместимый URL.",
+    codeNote: "// Clicked VM · изолированный JavaScript",
     dlTitle: "Android 8.0+",
-    dlOpt0: "APK v5.0.4",
+    dlOpt0: "APK v5.1.0",
     dlOpt1: "Pro-бот",
-    dlCta0: "Скачать ClipViral.apk",
+    dlCta0: "Скачать clicked-android-5.1.0.apk",
     dlCta1: "Открыть @viralclibot",
     copySha: "Копировать SHA-256",
     copiedSha: "Скопировано",
     features: [
+      { icon: "codeagent", title: "AI-агент для кода", body: "Планирует, правит и тестирует проект, даже когда приложение закрыто." },
+      { icon: "aichat", title: "AI-чат агент", body: "Отдельная вкладка чата: отвечает, пишет и запускает код." },
+      { icon: "vm", title: "JavaScript-VM", body: "Запуск скриптов прямо на телефоне в закрытой песочнице." },
       { icon: "heatmap", title: "Карта повторов", body: "Сама находит пики просмотров на YouTube." },
       { icon: "gpu", title: "Рендер на GPU", body: "Аппаратный рендер Media3 без облачных очередей." },
-      { icon: "karaoke", title: "Караоке-субтитры", body: "Пословная жёлтая подсветка в такт речи: английский, русский, хинди, тамильский и другие." },
+      { icon: "karaoke", title: "Караоке-субтитры", body: "Пословная подсветка в такт речи: английский, русский, хинди, тамильский и другие." },
       { icon: "live", title: "Захват стримов", body: "Нарезка YouTube Live и .m3u8 прямо в эфире." },
       { icon: "instant", title: "Мгновенная резка", body: "Без перекодировки звука на обычной скорости." },
       { icon: "sponsor", title: "Пропуск рекламы", body: "SponsorBlock убирает интеграции до анализа." },
       { icon: "score", title: "Оценка виральности", body: "Раскладывает клип на хук, удержание и репосты." },
-      { icon: "vision", title: "Встроенный AI", body: "DeepSeek 4.1, Kimi K3.1 Pro, Qwen 4 Max и Claude." },
-      { icon: "apikey", title: "Свои API-ключи", body: "Gemini 2.5 Flash или любой OpenAI-совместимый URL." },
+      { icon: "vision", title: "Облако Clicked AI", body: "Облачные модели для видео и кода без ключей." },
+      { icon: "apikey", title: "Свои API-ключи", body: "Gemini или любой OpenAI-совместимый URL." },
       { icon: "fallback", title: "Авто-фолбэк", body: "Переключает провайдера сам при лимите запросов." },
-      { icon: "presets", title: "Шесть пресетов", body: "Hormozi Reel, Anti-Copyright Max и чистый оригинал." },
+      { icon: "presets", title: "Пресеты авторов", body: "Hormozi Reel, Anti-Copyright Max и чистый оригинал." },
       { icon: "styles", title: "Четыре стиля титров", body: "Karaoke Pop, Dark Pill, Bold Outline и Neon Glow." },
       { icon: "grading", title: "Цветокоррекция", body: "Vibrant Pop, Cinema Warm, Crisp Cool и Punchy HDR." },
       { icon: "aspect", title: "Четыре формата", body: "9:16 Fill, 9:16 Fit, 1:1 квадрат и оригинал." },
       { icon: "hd720", title: "До 720p HD", body: "Express 360p, Fast 480p, Balanced 540p и HD 720p." },
       { icon: "studio", title: "Вирусная студия", body: "Хуки, описания и хештеги в шести тональностях." },
-      { icon: "share", title: "Вход из «Поделиться»", body: "Отправляй ссылки и видео из YouTube или галереи." },
       { icon: "posting", title: "Прямой постинг", body: "Отправка сразу в TikTok, Reels, Shorts, X и Threads." },
-      { icon: "anticopyright", title: "Анти-копирайт", body: "Зеркало, зум, скорость, питч, рамка и водяной знак." },
-      { icon: "srt", title: "SRT и ручной трим", body: "Импорт своих .srt и точная обрезка по таймкоду." },
     ],
     abilities: [
+      { icon: "abCode", title: "Фоновый агент", body: "Задачи агента выполняются в облаке, а по готовности приходит уведомление." },
       { icon: "abPeaks", title: "Поиск пиков", body: "Совмещает карту повторов YouTube, пропуски SponsorBlock и кадры AI." },
       { icon: "abGpu", title: "Аппаратный рендер", body: "Media3 Transformer рендерит локально на GPU Android в 24–30 fps." },
-      { icon: "abCopy", title: "Тексты для соцсетей", body: "Пишет хуки и описания под лимиты символов каждой площадки." },
-      { icon: "abPro", title: "Pro через Telegram", body: "Привязка через @viralclibot с оплатой в USDT, TON или USDC." },
+      { icon: "abPro", title: "Мгновенный Pro", body: "Оплата картой или криптой — Pro включается в приложении за секунды." },
     ],
     steps: [
-      { title: "Скачай ClipViral.apk", body: "Подписанная релизная сборка 4.4 MB для Android 8.0 и выше." },
+      { title: "Скачай APK", body: "Релизная сборка 4.9 MB для Android 8.0 и выше." },
       { title: "Разреши установку", body: "Открой файл один раз и подтверди установку в настройках Android." },
-      { title: "Вставь любую ссылку", body: "Выбери ролик YouTube, стрим или видео с телефона и экспортируй." },
+      { title: "Вставь ссылку или открой Code", body: "Нарежь ролик с YouTube или поручи задачу по коду агенту." },
     ],
     payTitle: "Тарифы и оплата",
     payLead: "Карта или крипта. Pro включается в приложении за секунды.",
@@ -193,7 +193,7 @@ const COPY = {
     payPay: "Оплатить",
     payByCard: "картой",
     payInCrypto: "в USDT",
-    payFoot: "Откроется @viralclibot · мгновенная активация в ClipViral · отмена в любой момент · цены в USD",
+    payFoot: "Откроется @viralclibot · мгновенная активация в Clicked · отмена в любой момент · цены в USD",
     plans: [
       {
         id: "weekly",
@@ -201,7 +201,7 @@ const COPY = {
         price: "1.69",
         per: "/неделя",
         badge: "7 дней",
-        perks: "Полный доступ, безлимитные AI-клипы, HD 720p, караоке-титры.",
+        perks: "Безлимитные AI-клипы, облако Clicked AI, HD 720p, караоке-титры.",
       },
       {
         id: "monthly",
@@ -210,7 +210,7 @@ const COPY = {
         per: "/месяц",
         badge: "Популярный",
         pop: true,
-        perks: "Всё из Weekly, приоритетные AI-модели, Batch Render All.",
+        perks: "Всё из Weekly, фоновые агенты, приоритетные модели, Batch Render All.",
       },
       {
         id: "lifetime",
@@ -338,13 +338,14 @@ function buildEngineTilesMarkup(lang, isGhost) {
     .join("");
 
   const codeMarkup = `<pre class="code"><span class="c">${dict.codeNote}</span>
-<span class="k">val</span> clip = <span class="n">EditPreset</span>.<span class="s">HORMOZI_REEL</span>.copy(
-  quality = <span class="n">RenderQuality</span>.<span class="s">HD_720P</span>,
-  captions = <span class="n">CaptionStyle</span>.<span class="s">KARAOKE</span>,
-  color = <span class="n">ColorPreset</span>.<span class="s">HIGH_CONTRAST</span>,
-  mirror = <span class="k">false</span>,
-  zoom = <span class="n">1.05f</span>
-)</pre>`;
+<span class="k">const</span> clips = clicked.<span class="n">clip</span>({
+  source: <span class="s">"youtube.com/watch?v=…"</span>,
+  preset: <span class="s">"hormozi-reel"</span>,
+  captions: <span class="s">"karaoke"</span>,
+  quality: <span class="s">"720p"</span>,
+  hook: <span class="k">true</span>,
+  maxClips: <span class="n">5</span>
+})</pre>`;
 
   return `
     <${tag} class="pt pt-a">
@@ -523,7 +524,7 @@ function applyLanguage(lang, persist = true) {
 
   if (persist) {
     try {
-      localStorage.setItem("clipviral-lang", currentLang);
+      localStorage.setItem("clicked-lang", currentLang);
     } catch (_err) {}
   }
 }
@@ -605,7 +606,7 @@ function applyTheme(theme, persist = true) {
   docEl.setAttribute("data-mode", currentTheme);
 
   if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", isDark ? "#141414" : "#fbfbfb");
+    themeColorMeta.setAttribute("content", isDark ? "#0b1220" : "#f8fafc");
   }
 
   if (themeToggle) {
@@ -625,7 +626,7 @@ function applyTheme(theme, persist = true) {
 
   if (persist) {
     try {
-      localStorage.setItem("clipviral-theme", currentTheme);
+      localStorage.setItem("clicked-theme", currentTheme);
     } catch (_err) {}
   }
 }
@@ -775,9 +776,9 @@ let fwReleased = !docEl.classList.contains("fw");
 function releaseFw() {
   if (fwReleased) return;
   fwReleased = true;
-  if (window.__clipviralFwTimer) {
-    window.clearTimeout(window.__clipviralFwTimer);
-    window.__clipviralFwTimer = null;
+  if (window.__clickedFwTimer) {
+    window.clearTimeout(window.__clickedFwTimer);
+    window.__clickedFwTimer = null;
   }
   docEl.classList.remove("fw");
   playNavEntrance();
@@ -836,7 +837,7 @@ async function mountIcon3D() {
 
   try {
     const mod = await import("./icon3d.js");
-    icon3dController = mod.initClipViralIcon3D(icon3dStage, {
+    icon3dController = mod.initClickedIcon3D(icon3dStage, {
       deferEntrance: false,
       onReady: () => {
         fwState.logo = true;
