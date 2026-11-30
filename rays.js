@@ -1,6 +1,6 @@
 /**
- * Self-made WebGL volumetric corner light rays for ClipViral AI hero.
- * Implements top-left & top-right fanning amber lamp shafts (#ff8b1f -> #ffa23a),
+ * Self-made WebGL volumetric corner light rays for the Clicked hero.
+ * Implements top-left & top-right fanning signal-blue shafts (#3b82f6 -> #60a5fa),
  * calibrated per theme (light vs dark), maxDevicePixelRatio = 1, paused offscreen
  * via IntersectionObserver and static under prefers-reduced-motion.
  */
@@ -79,9 +79,9 @@ void main() {
 
   float energy = (field * radial * 1.15 + coreGlow) * angEnv;
 
-  vec3 col1 = vec3(1.000, 0.545, 0.122); // #ff8b1f
-  vec3 col2 = vec3(1.000, 0.635, 0.227); // #ffa23a
-  vec3 colBright = vec3(1.0, 0.85, 0.62);
+  vec3 col1 = vec3(0.231, 0.510, 0.965); // #3b82f6
+  vec3 col2 = vec3(0.376, 0.647, 0.980); // #60a5fa
+  vec3 colBright = vec3(0.82, 0.90, 1.0);
 
   vec3 col = mix(col1, col2, clamp(field * 0.8 + dist * 0.35, 0.0, 1.0));
   col = mix(col, colBright, smoothstep(0.65, 1.25, energy) * 0.38);
