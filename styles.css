@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ClipViral AI (Iteration 4 - Rulebook Edition)
+   Clicked (Iteration 5 - Rulebook Edition, signal-blue)
    Built strictly from exprjguide/tokens.css + STYLEGUIDE + LAYOUT + MOTION
    Layers: 1 tokens · 2 base · 3 type · 4 buttons · 5 chrome · 6 hero
            7 features grid · 8 engine grid · 9 download · 10 primitives
@@ -25,14 +25,14 @@
   --button-hover: #333333;
   --button-ink: #ffffff;
 
-  --w1: #ffe7c9;
-  --w2: #fff1de;
+  --w1: #dbe7fe;
+  --w2: #e8f0fe;
 
   --seal-ring: #c4c4c9;
   --seal-mark: #141414;
-  --lamp: #c2640f;
+  --lamp: #2563eb;
   --lamp-ink: #fbfbfb;
-  --focus-ring: #c2640f;
+  --focus-ring: #2563eb;
 
   --sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --serif: "Playfair Display", Georgia, serif;
@@ -64,14 +64,14 @@
   --button-hover: #d8d8d8;
   --button-ink: #111111;
 
-  --w1: #3a2208;
-  --w2: #2a1906;
+  --w1: #122748;
+  --w2: #0d1b36;
 
   --seal-ring: #5c5c61;
   --seal-mark: #ffffff;
-  --lamp: #ffa23a;
+  --lamp: #60a5fa;
   --lamp-ink: #141414;
-  --focus-ring: #ffa23a;
+  --focus-ring: #60a5fa;
 
   color-scheme: dark;
 }
