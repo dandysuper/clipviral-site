@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://clipviral.jebus.bond/sitemap.xml

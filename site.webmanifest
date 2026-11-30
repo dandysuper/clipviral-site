@@ -1,0 +1,13 @@
+{
+  "name": "Clicked",
+  "short_name": "Clicked",
+  "description": "Clip studio + AI code workspace, right on Android.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "https://mnsyizbmakwtqrcshlhb.supabase.co/storage/v1/object/public/site-assets/clicked/app-icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

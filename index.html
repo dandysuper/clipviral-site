@@ -3,30 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ClipViral</title>
-  <meta name="description" content="ClipViral, an Android app for turning long videos into vertical clips. YouTube heatmaps, vision AI, animated captions, and on-device Media3 GPU rendering.">
+  <title>Clicked: clip studio + AI code workspace for Android</title>
+  <meta name="description" content="Clicked, the 2-in-1 Android app: a viral clip studio and an AI coding workspace. YouTube heatmaps, karaoke captions, an agentic code editor that works in the background, a sandboxed JavaScript VM, and on-device GPU rendering.">
   <meta name="theme-color" content="#141414" id="themeColorMeta">
-  <meta property="og:title" content="ClipViral">
-  <meta property="og:description" content="Long videos into vertical clips, right on Android.">
+  <meta property="og:site_name" content="Clicked">
+  <meta property="og:title" content="Clicked: clips and code, one Android app">
+  <meta property="og:description" content="Clip studio + AI code workspace, right on Android.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clipviral.jebus.bond/">
-  <meta property="og:image" content="https://clipviral.jebus.bond/assets/og.png">
+  <meta property="og:image" content="https://mnsyizbmakwtqrcshlhb.supabase.co/storage/v1/object/public/site-assets/clicked/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clicked: clips and code, one Android app.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ClipViral">
-  <meta name="twitter:description" content="Long videos into vertical clips, right on Android.">
-  <meta name="twitter:image" content="https://clipviral.jebus.bond/assets/og.png">
+  <meta name="twitter:title" content="Clicked: clips and code, one Android app">
+  <meta name="twitter:description" content="Clip studio + AI code workspace, right on Android.">
+  <meta name="twitter:image" content="https://mnsyizbmakwtqrcshlhb.supabase.co/storage/v1/object/public/site-assets/clicked/og.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://mnsyizbmakwtqrcshlhb.supabase.co/storage/v1/object/public/site-assets/clicked/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
   <link rel="canonical" href="https://clipviral.jebus.bond/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Clicked",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "5.1.0",
+    "fileSize": "4.9 MB",
+    "downloadUrl": "https://github.com/dandysuper/clicked-android/releases/download/v5.1.0/clicked-android-5.1.0.apk",
+    "image": "https://mnsyizbmakwtqrcshlhb.supabase.co/storage/v1/object/public/site-assets/clicked/app-icon.png",
+    "description": "Clicked, the 2-in-1 Android app: a viral clip studio and an AI coding workspace. YouTube heatmaps, karaoke captions, an agentic code editor that works in the background, a sandboxed JavaScript VM, and on-device GPU rendering.",
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro Weekly", "price": "1.69", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro Monthly", "price": "4.29", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro Lifetime", "price": "12.99", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
 
   <!-- Zero-flash theme, language, and font+logo animation guard (html.fw) -->
   <script>
     (function () {
       var doc = document.documentElement;
       var savedTheme = null;
-      try { savedTheme = localStorage.getItem("clipviral-theme"); } catch (e) {}
+      try { savedTheme = localStorage.getItem("clicked-theme"); } catch (e) {}
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       var theme = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : (prefersDark ? "dark" : "light");
       doc.setAttribute("data-theme", theme);
@@ -35,7 +58,7 @@
       if (meta) meta.setAttribute("content", theme === "dark" ? "#141414" : "#fbfbfb");
 
       var savedLang = null;
-      try { savedLang = localStorage.getItem("clipviral-lang"); } catch (e) {}
+      try { savedLang = localStorage.getItem("clicked-lang"); } catch (e) {}
       var lang = (savedLang === "ru" || savedLang === "en")
         ? savedLang
         : (/^(ru|uk|be|kk)/i.test(navigator.language || "") ? "ru" : "en");
@@ -44,7 +67,7 @@
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduced) {
         doc.classList.add("fw");
-        window.__clipviralFwTimer = setTimeout(function () {
+        window.__clickedFwTimer = setTimeout(function () {
           doc.classList.remove("fw");
         }, 4000);
       }
@@ -105,12 +128,13 @@
     </div>
 
     <div class="nav-row nav-fg">
-      <a class="n-seal" href="#top" aria-label="ClipViral">
+      <a class="n-seal" href="#top" aria-label="Clicked">
         <svg class="seal" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <circle cx="22" cy="22" r="20.5" stroke="var(--seal-ring)" stroke-width="1.6" />
           <circle cx="22" cy="22" r="16.5" stroke="var(--seal-ring)" stroke-width="0.9" stroke-dasharray="2.4 3.2" />
-          <rect x="10" y="16.4" width="24" height="11.2" rx="0.8" fill="var(--lamp)" />
-          <path fill="var(--lamp-ink)" d="M11.8 16.4h2.1v1.4h-2.1zM17.4 16.4h2.1v1.4h-2.1zM23 16.4h2.1v1.4H23zM28.6 16.4h2.1v1.4h-2.1zM11.8 26.2h2.1v1.4h-2.1zM17.4 26.2h2.1v1.4h-2.1zM23 26.2h2.1v1.4H23zM28.6 26.2h2.1v1.4h-2.1zM19.2 19.4v5.2l4.7-2.6z" />
+          <rect x="10.5" y="15" width="23" height="14" rx="3.6" fill="var(--lamp)" />
+          <path fill="var(--lamp-ink)" d="M18.4 18.2v7.6l6-3.8z" />
+          <circle cx="29.6" cy="18.9" r="1.5" fill="var(--lamp-ink)" />
         </svg>
       </a>
       <nav class="n-links" aria-label="Primary">
@@ -120,7 +144,7 @@
           <a href="#pricing" data-i18n="navPricing">Pricing</a>
         </span>
       </nav>
-      <a class="n-dl" href="https://github.com/dandysuper/clipviral-site" target="_blank" rel="noopener noreferrer">
+      <a class="n-dl" href="https://github.com/dandysuper/clicked-android" target="_blank" rel="noopener noreferrer">
         <span class="n-in">GitHub</span>
       </a>
     </div>
@@ -164,27 +188,25 @@
         <div class="logo">
           <div class="logo-tilt">
             <div class="metal" id="icon3dStage">
-              <img class="poster" data-icon3d-fallback src="./assets/app-icon.png" alt="ClipViral" width="512" height="512" hidden>
+              <img class="poster" data-icon3d-fallback src="./assets/icon.svg" alt="Clicked" width="512" height="512" hidden>
             </div>
           </div>
         </div>
 
-        <h1 aria-label="ClipViral">
+        <h1 aria-label="Clicked">
           <span class="ch" aria-hidden="true" style="--i:0"><span>C</span></span>
           <span class="ch" aria-hidden="true" style="--i:1"><span>l</span></span>
           <span class="ch" aria-hidden="true" style="--i:2"><span>i</span></span>
-          <span class="ch" aria-hidden="true" style="--i:3"><span>p</span></span>
-          <span class="ch" aria-hidden="true" style="--i:4"><span>V</span></span>
-          <span class="ch" aria-hidden="true" style="--i:5"><span>i</span></span>
-          <span class="ch" aria-hidden="true" style="--i:6"><span>r</span></span>
-          <span class="ch" aria-hidden="true" style="--i:7"><span>a</span></span>
-          <span class="ch" aria-hidden="true" style="--i:8"><span>l</span></span>
+          <span class="ch" aria-hidden="true" style="--i:3"><span>c</span></span>
+          <span class="ch" aria-hidden="true" style="--i:4"><span>k</span></span>
+          <span class="ch" aria-hidden="true" style="--i:5"><span>e</span></span>
+          <span class="ch" aria-hidden="true" style="--i:6"><span>d</span></span>
         </h1>
 
-        <p class="lead a-up" style="--d:.95s" data-i18n="lead">Long videos into vertical clips, right on Android.</p>
+        <p class="lead a-up" style="--d:.95s" data-i18n="lead">Clip studio + AI code workspace, right on Android.</p>
 
         <div class="a-up" style="--d:1.15s">
-          <a class="moka-btn" href="https://github.com/dandysuper/clipviral-site/releases/latest/download/ClipViral.apk">
+          <a class="moka-btn" href="https://github.com/dandysuper/clicked-android/releases/download/v5.1.0/clicked-android-5.1.0.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 4v11.5M7.5 11.5L12 16l4.5-4.5M5 19.5h14"/>
             </svg>
@@ -193,9 +215,9 @@
         </div>
 
         <div class="a-up hero-code" style="--d:1.25s">
-          <a class="hero-code-link" href="https://github.com/dandysuper/clipviral-site/releases" target="_blank" rel="noopener noreferrer">
+          <a class="hero-code-link" href="https://github.com/dandysuper/clicked-android/releases" target="_blank" rel="noopener noreferrer">
             <svg class="hero-code-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.180-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.050.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
             </svg>
             <span data-i18n="heroCodeBtn">Check releases</span>
             <svg class="hero-code-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -226,7 +248,7 @@
     <section class="plug" id="engine">
       <div class="plug-head">
         <h2 class="bento-h rv" data-i18n="engineTitle">Engine &amp; Pro</h2>
-        <p class="lead" data-i18n="engineLead">Built to cut, caption, and post straight from your phone.</p>
+        <p class="lead" data-i18n="engineLead">Built to cut, caption, code, and post straight from your phone.</p>
       </div>
 
       <div class="pgrid" id="engineGrid">
@@ -257,7 +279,7 @@
 
         <div class="pay-grid" id="payGrid"></div>
 
-        <p class="pay-foot" data-i18n="payFoot">Instant activation in ClipViral · cancel anytime · prices in USD</p>
+        <p class="pay-foot" data-i18n="payFoot">Instant activation in Clicked · cancel anytime · prices in USD</p>
       </div>
     </section>
 
@@ -275,26 +297,26 @@
         <div class="dl-bar rv" id="dlBar">
           <div class="dl-sw" id="dlSwitch" role="tablist" aria-label="Download option" style="--i:0">
             <div class="dl-th" aria-hidden="true"></div>
-            <button type="button" class="on" role="tab" aria-selected="true" data-dl-opt="0" data-i18n="dlOpt0">APK v5.0.4</button>
+            <button type="button" class="on" role="tab" aria-selected="true" data-dl-opt="0" data-i18n="dlOpt0">APK v5.1.0</button>
             <button type="button" role="tab" aria-selected="false" data-dl-opt="1" data-i18n="dlOpt1">Pro Bot</button>
           </div>
-          <a class="moka-btn" id="dlActionBtn" href="https://github.com/dandysuper/clipviral-site/releases/latest/download/ClipViral.apk">
+          <a class="moka-btn" id="dlActionBtn" href="https://github.com/dandysuper/clicked-android/releases/download/v5.1.0/clicked-android-5.1.0.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 4v11.5M7.5 11.5L12 16l4.5-4.5M5 19.5h14"/>
             </svg>
-            <span id="dlActionLabel">Download ClipViral.apk</span>
+            <span id="dlActionLabel">Download clicked-android-5.1.0.apk</span>
           </a>
         </div>
 
         <div class="dl-meta">
           <span class="dl-meta-group">
-            <span class="mono-meta">v5.0.4 · 4.4 MB</span>
+            <span class="mono-meta">v5.1.0 · 4.9 MB</span>
             <span class="sep" aria-hidden="true">·</span>
             <button type="button" id="copyShaBtn" class="mono-meta" data-i18n="copySha">Copy SHA-256</button>
           </span>
           <span class="sep sep-mid" aria-hidden="true">·</span>
           <span class="dl-meta-group">
-            <a href="https://github.com/dandysuper/clipviral-site/releases" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/dandysuper/clicked-android/releases" target="_blank" rel="noopener noreferrer">GitHub</a>
             <span class="sep" aria-hidden="true">·</span>
             <a href="https://jebus.bond" target="_blank" rel="noopener noreferrer">jebus.bond</a>
           </span>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Clicked">
+  <defs>
+    <linearGradient id="ck-bg" x1="48" y1="24" x2="468" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.5" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#15275B"/>
+    </linearGradient>
+    <radialGradient id="ck-glow" cx="0.5" cy="0.14" r="0.92">
+      <stop offset="0" stop-color="#A5C8FF" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#A5C8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ck-spec" x1="90" y1="52" x2="300" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ck-face" x1="140" y1="140" x2="368" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#E9EEF6"/>
+      <stop offset="1" stop-color="#C7D2E0"/>
+    </linearGradient>
+    <linearGradient id="ck-edge" x1="140" y1="300" x2="386" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93A2B8"/>
+      <stop offset="1" stop-color="#5D6B80"/>
+    </linearGradient>
+    <linearGradient id="ck-play" x1="186" y1="196" x2="272" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDE047"/>
+      <stop offset="0.5" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <filter id="ck-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dx="0" dy="14" result="o"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.32"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#ck-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#ck-glow)"/>
+  <path d="M0 116C0 51.9 51.9 0 116 0H396C460.1 0 512 51.9 512 116V190C404 242 108 242 0 190V116Z" fill="url(#ck-spec)"/>
+
+  <g filter="url(#ck-soft)">
+    <rect x="130" y="154" width="252" height="206" rx="52" fill="url(#ck-edge)"/>
+    <rect x="130" y="136" width="252" height="206" rx="52" fill="url(#ck-face)"/>
+    <path d="M130 188C130 159.3 153.3 136 182 136H330C358.7 136 382 159.3 382 188V196C330 212 182 212 130 196V188Z" fill="#FFFFFF" fill-opacity="0.7"/>
+    <path d="M186 199L186 285L266 242Z" fill="url(#ck-play)" stroke="url(#ck-play)" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M196 216L196 244L226 230Z" fill="#FFFFFF" fill-opacity="0.5"/>
+  </g>
+
+  <g transform="translate(300,200)">
+    <path d="M0 0 L0 62 L16 46 L28 72 L45 64 L33 39 L56 37 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+</svg>
