@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /**
- * Interactive Three.js r186 3D ClipViral 5.0 tape-mark icon
+ * Interactive Three.js r186 3D Clicked 5.1 tape-mark icon
  * Follows the threejs-animation skill strictly:
  * - THREE.Timer + timer.connect(document) + timer.update()
  * - renderer.setAnimationLoop(animate)
@@ -64,7 +64,7 @@ function buildPerimeterCurve(w, h, r, z) {
   return new THREE.CatmullRomCurve3(pts3d, true, "centripetal");
 }
 
-function buildClipViralIconSculpture() {
+function buildClickedIconSculpture() {
   const orbitPivot = new THREE.Group();
   orbitPivot.name = "OrbitPivot";
 
@@ -93,7 +93,7 @@ function buildClipViralIconSculpture() {
   tileGeom.center();
 
   const tileMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0x15110e),
+    color: new THREE.Color(0x0e1119),
     roughness: 0.32,
     metalness: 0.2,
     clearcoat: 1.0,
@@ -106,8 +106,8 @@ function buildClipViralIconSculpture() {
   // Machined bronze rim on the front lip
   const rimCurve = buildPerimeterCurve(tileSize - 0.04, tileSize - 0.04, tileRadius - 0.01, 0.195);
   const rimMat = new THREE.MeshStandardMaterial({
-    color: 0x6b5a46,
-    emissive: new THREE.Color(0xffa23a),
+    color: 0x5a6d8c,
+    emissive: new THREE.Color(0x3b82f6),
     emissiveIntensity: 0.12,
     roughness: 0.3,
     metalness: 0.85,
@@ -168,8 +168,8 @@ function buildClipViralIconSculpture() {
   stripGeom.center();
 
   const playMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0xffa23a),
-    emissive: new THREE.Color(0xff8a1f),
+    color: new THREE.Color(0xfbbf24),
+    emissive: new THREE.Color(0xf59e0b),
     emissiveIntensity: 0.08,
     roughness: 0.26,
     metalness: 0.12,
@@ -362,7 +362,7 @@ function isWebGLAvailable() {
   }
 }
 
-export function initClipViralIcon3D(stageEl, options = {}) {
+export function initClickedIcon3D(stageEl, options = {}) {
   if (!stageEl) return null;
 
   const fallbackEl = stageEl.querySelector("[data-icon3d-fallback]");
@@ -396,7 +396,7 @@ export function initClipViralIcon3D(stageEl, options = {}) {
   canvas.setAttribute("role", "img");
   canvas.setAttribute(
     "aria-label",
-    "Interactive 3D ClipViral icon. Click to spin it or drag to turn it."
+    "Interactive 3D Clicked icon. Click to spin it or drag to turn it."
   );
   stageEl.appendChild(canvas);
 
@@ -416,24 +416,24 @@ export function initClipViralIcon3D(stageEl, options = {}) {
   keyLight.position.set(3.2, 4.4, 5.2);
   scene.add(keyLight);
 
-  const rearFillLight = new THREE.DirectionalLight(0xffe2bd, 0.7);
+  const rearFillLight = new THREE.DirectionalLight(0xbfd7ff, 0.7);
   rearFillLight.position.set(-2.5, 2.2, -4.5);
   scene.add(rearFillLight);
 
-  const fillHemi = new THREE.HemisphereLight(0xfff1de, 0x2a1d10, 0.65);
+  const fillHemi = new THREE.HemisphereLight(0xe0ecff, 0x0d1526, 0.65);
   scene.add(fillHemi);
 
   // Warm lamp light only: the 5.0 accent is amber, never violet or cyan
-  const lampRim = new THREE.PointLight(0xffa23a, 4.2, 12);
+  const lampRim = new THREE.PointLight(0x3b82f6, 4.2, 12);
   lampRim.position.set(-3.2, 1.4, 2.8);
   scene.add(lampRim);
 
-  const warmRim = new THREE.PointLight(0xffd3a1, 3.4, 12);
+  const warmRim = new THREE.PointLight(0x93c5fd, 3.4, 12);
   warmRim.position.set(3.2, 0.6, 2.8);
   scene.add(warmRim);
 
   // Build sculpture & animation system
-  const rig = buildClipViralIconSculpture();
+  const rig = buildClickedIconSculpture();
   scene.add(rig.orbitPivot);
 
   const mixer = new THREE.AnimationMixer(rig.iconRig);
@@ -450,7 +450,7 @@ export function initClipViralIcon3D(stageEl, options = {}) {
 
   mixer.addEventListener("finished", (e) => {
     if (e.action === burstAction) {
-      stageEl.dispatchEvent(new CustomEvent("clipviral:burstfinished", { bubbles: true }));
+      stageEl.dispatchEvent(new CustomEvent("clicked:burstfinished", { bubbles: true }));
     }
   });
 
@@ -534,7 +534,7 @@ export function initClipViralIcon3D(stageEl, options = {}) {
     if (typeof options.onBurst === "function") {
       options.onBurst();
     }
-    stageEl.dispatchEvent(new CustomEvent("clipviral:playburst", { bubbles: true }));
+    stageEl.dispatchEvent(new CustomEvent("clicked:playburst", { bubbles: true }));
   }
 
   function resetView() {
