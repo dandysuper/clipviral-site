@@ -1,5 +1,5 @@
 /**
- * 26 Bespoke 3D-styled glossy dimensional SVG icons for ClipViral AI.
+ * Bespoke 3D-styled glossy dimensional SVG icons for Clicked.
  * Each artwork uses unique gradient IDs, soft inner specular domes, and layered
  * depth faces so it reads as a miniature 3D icon resting at -9deg inside .ico-f.
  */
@@ -240,20 +240,6 @@ export const ICONS = {
     <path d="M35 6L37 10.5L41.5 12.5L37 14.5L35 19L33 14.5L28.5 12.5L33 10.5L35 6Z" fill="#FEF08A"/>
   `),
 
-  // 16. Share sheet ingest — glossy sky-to-mint floating share tray + upward arrow
-  share: svg(`
-    <defs>
-      <linearGradient id="ic16a" x1="8" y1="22" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#0284C7"/>
-      </linearGradient>
-      <linearGradient id="ic16b" x1="24" y1="6" x2="24" y2="28" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#BAE6FD"/><stop offset="1" stop-color="#2563EB"/>
-      </linearGradient>
-    </defs>
-    <rect x="7" y="23" width="34" height="17" rx="8" fill="url(#ic16a)"/>
-    <path d="M24 7L34 17H28V29H20V17H14L24 7Z" fill="url(#ic16b)"/>
-    <path d="M12 26.5H36" stroke="#FFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-  `),
 
   // 17. Direct posting — glossy coral-to-violet launch rocket
   posting: svg(`
@@ -268,37 +254,7 @@ export const ICONS = {
     <circle cx="28" cy="18" r="1.4" fill="#FFF"/>
   `),
 
-  // 18. Anti-copyright tools — glossy cyan & orchid mirrored twin glass panes
-  anticopyright: svg(`
-    <defs>
-      <linearGradient id="ic18a" x1="6" y1="10" x2="22" y2="38" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#67E8F9"/><stop offset="1" stop-color="#0284C7"/>
-      </linearGradient>
-      <linearGradient id="ic18b" x1="26" y1="10" x2="42" y2="38" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#F0ABFC"/><stop offset="1" stop-color="#7C3AED"/>
-      </linearGradient>
-    </defs>
-    <path d="M7 14C7 10.7 9.7 8 13 8H20.5V40H13C9.7 40 7 37.3 7 34V14Z" fill="url(#ic18a)"/>
-    <path d="M27.5 8H35C38.3 8 41 10.7 41 14V34C41 37.3 38.3 40 35 40H27.5V8Z" fill="url(#ic18b)"/>
-    <rect x="22.8" y="6" width="2.4" height="36" rx="1.2" fill="#FFF" fill-opacity="0.85"/>
-  `),
 
-  // 19. SRT and manual trim — glossy warm amber trim brackets on cyan track
-  srt: svg(`
-    <defs>
-      <linearGradient id="ic19a" x1="6" y1="14" x2="42" y2="34" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#2563EB"/>
-      </linearGradient>
-      <linearGradient id="ic19b" x1="8" y1="10" x2="18" y2="38" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#F97316"/>
-      </linearGradient>
-    </defs>
-    <rect x="11" y="15" width="26" height="18" rx="4" fill="url(#ic19a)"/>
-    <rect x="16" y="21" width="16" height="3" rx="1.5" fill="#FFF"/>
-    <rect x="19" y="26" width="10" height="3" rx="1.5" fill="#FFF" fill-opacity="0.7"/>
-    <rect x="6" y="10" width="7.5" height="28" rx="3.75" fill="url(#ic19b)"/>
-    <rect x="34.5" y="10" width="7.5" height="28" rx="3.75" fill="url(#ic19b)"/>
-  `),
 
   // Engine Abilities & Tiles
   abPeaks: svg(`
@@ -323,16 +279,6 @@ export const ICONS = {
     <path d="M13 12H35" stroke="#FFF" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
   `),
 
-  abCopy: svg(`
-    <defs>
-      <linearGradient id="ic22a" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#9333EA"/>
-      </linearGradient>
-    </defs>
-    <rect x="7" y="10" width="34" height="28" rx="9" fill="url(#ic22a)"/>
-    <rect x="13" y="18" width="16" height="3.6" rx="1.8" fill="#FFF"/>
-    <rect x="13" y="25" width="22" height="3.6" rx="1.8" fill="#FFF" fill-opacity="0.72"/>
-  `),
 
   abPro: svg(`
     <defs>
@@ -342,6 +288,69 @@ export const ICONS = {
     </defs>
     <circle cx="24" cy="24" r="17" fill="url(#ic23a)"/>
     <path d="M33.5 15.5L13.5 23.2L19.8 25.6L29.6 18.8L22.4 26.8L22.2 32.5L26.2 28.6L30.8 31.8L33.5 15.5Z" fill="#FFF"/>
+  `),
+
+  // JavaScript VM — dark terminal window with blue prompt and code rows
+  vm: svg(`
+    <defs>
+      <linearGradient id="icVa" x1="6" y1="8" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/>
+      </linearGradient>
+      <linearGradient id="icVb" x1="12" y1="20" x2="22" y2="30" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#3B82F6"/>
+      </linearGradient>
+    </defs>
+    <rect x="6" y="8" width="36" height="32" rx="9" fill="url(#icVa)"/>
+    <path d="M6 17V16C6 11.582 9.582 8 14 8H34C38.418 8 42 11.582 42 16V17Z" fill="#475569"/>
+    <circle cx="12" cy="12.6" r="1.6" fill="#F87171"/><circle cx="17" cy="12.6" r="1.6" fill="#FBBF24"/><circle cx="22" cy="12.6" r="1.6" fill="#34D399"/>
+    <path d="M13 22L19 26L13 30" stroke="url(#icVb)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="22" y="28" width="12" height="3.2" rx="1.6" fill="#60A5FA"/>
+    <rect x="22" y="21" width="8" height="2.6" rx="1.3" fill="#FFF" fill-opacity="0.35"/>
+  `),
+
+  // Agentic AI coder — glossy blue chip-bot with code brackets and spark
+  codeagent: svg(`
+    <defs>
+      <linearGradient id="icGa" x1="8" y1="12" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#60A5FA"/><stop offset="0.55" stop-color="#2563EB"/><stop offset="1" stop-color="#1E3A8A"/>
+      </linearGradient>
+      <radialGradient id="icGb" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#FEF3C7"/><stop offset="0.5" stop-color="#FBBF24"/><stop offset="1" stop-color="#D97706"/>
+      </radialGradient>
+    </defs>
+    <path d="M24 6V11" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="24" cy="6.5" r="3" fill="url(#icGb)"/>
+    <rect x="8" y="12" width="32" height="27" rx="10" fill="url(#icGa)"/>
+    <rect x="12" y="17" width="24" height="15" rx="6" fill="#0B1220"/>
+    <path d="M18.5 21L15.5 24.5L18.5 28M29.5 21L32.5 24.5L29.5 28" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25.5 20.5L22.5 28.5" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M12 14.5H36" stroke="#FFF" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+  `),
+
+  // AI chat agent — glossy blue speech bubble with typing dots
+  aichat: svg(`
+    <defs>
+      <linearGradient id="icHa" x1="6" y1="8" x2="42" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7DD3FC"/><stop offset="0.5" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/>
+      </linearGradient>
+    </defs>
+    <path d="M15 8H33C37.97 8 42 12.03 42 17V25C42 29.97 37.970 34 33 34H22L13 40.5V34C9.13 33.4 6 29.6 6 25V17C6 12.03 10.03 8 15 8Z" fill="url(#icHa)"/>
+    <circle cx="16" cy="21" r="2.8" fill="#FFF"/><circle cx="24" cy="21" r="2.8" fill="#FFF" fill-opacity="0.8"/><circle cx="32" cy="21" r="2.8" fill="#FFF" fill-opacity="0.6"/>
+    <ellipse cx="19" cy="11.5" rx="9" ry="2" fill="#FFF" fill-opacity="0.45"/>
+  `),
+
+  // Background agent — orbital loop around a cloud task core
+  abCode: svg(`
+    <defs>
+      <linearGradient id="icBa" x1="10" y1="10" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/>
+      </linearGradient>
+    </defs>
+    <path d="M38 19A15 15 0 0 0 11 15" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 29A15 15 0 0 0 37 33" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10.5 9.5V15.5H16.5M37.5 38.5V32.5H31.5" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="24" r="8" fill="url(#icBa)"/>
+    <path d="M21.5 21.5L19 24L21.5 26.5M26.5 21.5L29 24L26.5 26.5" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   `),
 
   tilePricing: svg(`
